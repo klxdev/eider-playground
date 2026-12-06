@@ -5,5 +5,5 @@
 set -eu
 cd "$(dirname "$0")/.."
 node scripts/bundle.mjs ${1:+"$1"}
-node --test tests/
+node --test tests/host.test.mjs
 node tests/browser.mjs

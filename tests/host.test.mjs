@@ -1,4 +1,4 @@
-// node --test tests/      (after `node scripts/bundle.mjs <toolchain>`)
+// node --test tests/host.test.mjs      (after `node scripts/bundle.mjs <toolchain>`)
 // The compiler's WebAssembly module on the in-memory host, and the share links.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
