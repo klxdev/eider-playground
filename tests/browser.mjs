@@ -68,7 +68,6 @@ if (canRun) {
   await page.selectOption('#examples', 'shapes')
   await page.waitForFunction(() => document.getElementById('source').value.includes('type Shape'))
   assert.doesNotMatch(page.url(), /#/, 'choosing an example drops the shared program from the address')
-  await page.keyboard.press('Control+Enter').catch(() => {})
   await page.focus('#source')
   await page.keyboard.press('Control+Enter')
   await settled(/Finished/)
@@ -76,7 +75,6 @@ if (canRun) {
 
   await page.fill('#source', 'fn main() uses io {\n    let mut i = 0\n    while true { i += 1 }\n}\n')
   await page.click('#run')
-  await settled(/Stopped after/)
   await settled(/Stopped after/)
   await page.waitForFunction(() => !document.getElementById('run').disabled, null, { timeout: 30000 })
   await page.fill('#source', program)
