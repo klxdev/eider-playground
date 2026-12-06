@@ -1,0 +1,12 @@
+// Press Run (or Ctrl+Enter). Share makes a link that holds this text.
+
+fn main() uses io {
+    let name = "world"
+    print("Hello, {name}!")
+
+    let mut total = 0
+    for n in 1..11 {
+        total += n
+    }
+    print("1 + 2 + ... + 10 = {total}")
+}

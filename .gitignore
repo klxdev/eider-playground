@@ -1,0 +1,4 @@
+# built by scripts/bundle.mjs from the toolchain
+site/eiderc.wasm
+site/toolchain.json
+node_modules/

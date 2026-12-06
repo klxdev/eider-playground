@@ -1,0 +1,26 @@
+// Values are copied, never shared: a function that gets a list can't change the
+// caller's. `inout` is how a function changes its argument, and the call says so.
+
+type Account = { owner: String, balance: i64 }
+
+fn deposit(inout a: Account, amount: i64) {
+    a.balance += amount
+}
+
+fn with_extra(xs: List[i64]) -> List[i64] {
+    let mut out = xs.copy()
+    out.push(99)
+    out
+}
+
+fn main() uses io {
+    let xs: List[i64] = List[1, 2, 3]
+    let ys = with_extra(xs)
+    print(xs)
+    print(ys)
+
+    let mut acct = Account(String.from("Ada"), 100)
+    let before = acct.balance
+    deposit(inout acct, 50)
+    print("{acct.owner}: {before} -> {acct.balance}")
+}

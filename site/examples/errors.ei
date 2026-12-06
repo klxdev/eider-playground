@@ -1,0 +1,34 @@
+// A function that can fail returns a Result. `?` passes an error to the caller;
+// `match` handles it. There are no exceptions and no null.
+
+type ParseError = | Empty | NotADigit(at: usize)
+
+fn parse(text: str) -> Result[i64, ParseError] {
+    if text.len() == 0 { return Err(Empty) }
+    let mut n: i64 = 0
+    for i in 0..text.len() {
+        let b = text.byte(i)
+        if b < 48 || b > 57 { return Err(NotADigit(i)) }
+        n = n * 10 + (b as i64 - 48)
+    }
+    Ok(n)
+}
+
+fn double(text: str) -> Result[i64, ParseError] {
+    let n = parse(text)?
+    Ok(n * 2)
+}
+
+fn show(text: str) uses io {
+    match double(text) {
+        Ok(n) => print("{text} doubled is {n}")
+        Err(Empty) => print("nothing to parse")
+        Err(NotADigit(at)) => print("{text}: not a digit at {at}")
+    }
+}
+
+fn main() uses io {
+    show("21")
+    show("4x2")
+    show("")
+}

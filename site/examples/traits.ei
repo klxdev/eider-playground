@@ -1,0 +1,25 @@
+// A trait names what a type can do; a generic function works for every type that has it.
+
+trait Describe {
+    fn describe(self) -> String
+}
+
+type Cat = { name: String }
+type Robot = { id: i64 }
+
+impl Describe for Cat {
+    fn describe(self) -> String { "a cat called {self.name}" }
+}
+
+impl Describe for Robot {
+    fn describe(self) -> String { "robot number {self.id}" }
+}
+
+fn greet[T: Describe](x: T) uses io {
+    print("Hello, {x.describe()}!")
+}
+
+fn main() uses io {
+    greet(Cat(String.from("Tom")))
+    greet(Robot(7))
+}

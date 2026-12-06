@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eider playground</title>
+<meta name="description" content="Write, check and run Eider programs in the browser, and share them as a link.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Eider <span>playground</span></h1>
+  <div class="tools">
+    <button id="run" class="primary" title="Run the program (Ctrl+Enter)">Run</button>
+    <button id="check" title="Type-check without running">Check</button>
+    <button id="fmt" title="Rewrite the program in the standard layout">Format</button>
+    <button id="share" title="Copy a link that holds this program">Share</button>
+    <label class="examples">Examples
+      <select id="examples"><option value="">choose…</option></select>
+    </label>
+  </div>
+  <a class="source" href="https://github.com/klxdev/eider-lang">Eider on GitHub</a>
+</header>
+<main>
+  <section class="pane editor" aria-label="Program">
+    <div class="gutter" id="gutter" aria-hidden="true">1</div>
+    <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Eider source"></textarea>
+  </section>
+  <section class="pane result" aria-label="Output">
+    <div class="status" id="status" role="status">Loading the compiler…</div>
+    <pre id="output" tabindex="0"></pre>
+  </section>
+</main>
+<footer>
+  The compiler runs in this page; nothing you type is sent anywhere. Programs run in the compiler's
+  interpreter: <code>print</code> works, files, the network, the clock and floating point do not.
+  <span id="version"></span>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

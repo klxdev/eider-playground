@@ -1,0 +1,17 @@
+// A function says what it may touch: `uses io` to print, `uses fs` for files,
+// nothing for a pure function. Try calling `print` inside `fib` and press Check.
+
+fn fib(n: i64) -> i64 {
+    if n < 2 { return n }
+    fib(n - 1) + fib(n - 2)
+}
+
+fn report(n: i64) uses io {
+    print("fib({n}) = {fib(n)}")
+}
+
+fn main() uses io {
+    for n in 0..15 {
+        report(n as i64)
+    }
+}
