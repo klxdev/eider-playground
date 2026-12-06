@@ -10,7 +10,7 @@ const EXAMPLES = [
   ['sequences', 'Lazy sequences'],
 ]
 const RUN_LIMIT_MS = 15000
-const SAVED = 'eider-play.source'
+const SAVED = 'eider-playground.source'
 
 const $ = (id) => document.getElementById(id)
 const source = $('source'), gutter = $('gutter'), output = $('output'), status = $('status')

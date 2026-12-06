@@ -1,4 +1,4 @@
-# eider-play
+# eider-playground
 
 The Eider playground: a web page where you write an Eider program, check it, run it, and
 share it as a link. It is a static site. The compiler runs in the page, so there is no
