@@ -49,3 +49,7 @@ To publish, serve the `site/` directory from any static host, with `.wasm` as
 
 `site/examples/*.ei`, listed in `site/app.js`. Each must run in the interpreter; record its
 output with `eiderc interpret site/examples/<name>.ei > tests/examples/<name>.out`.
+
+## Licence
+
+Copyright 2026 klxdev. Licensed under the [Apache License, Version 2.0](LICENSE).
